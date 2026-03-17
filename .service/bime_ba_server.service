@@ -1,0 +1,15 @@
+[Unit]
+Description=Start BIME main server and code server.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/bin/sh -c 'cd %h/bime_ba_webpage/backend && ./start_local_server.sh && ./start_local_code_server.sh'
+ExecStop=/bin/sh -c 'tmux kill-session -t bime-ba-backend-local-server; tmux kill-session -t bime-ba-local-code-server'
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target
+
